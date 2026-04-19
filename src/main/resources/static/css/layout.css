@@ -680,6 +680,40 @@ body {
     color: var(--color-chart-label);
 }
 
+.time-range-selector {
+    position: absolute;
+    top: var(--top-chart-label);
+    left: 14rem;
+    display: flex;
+    gap: 0.3125rem;
+    z-index: 10;
+}
+
+.time-range-btn {
+    padding: 0.3125rem 0.75rem;
+    font-size: var(--font-size-9pt);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-chart-label);
+    background: transparent;
+    border: 1px solid var(--color-info-label);
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    opacity: 0.7;
+}
+
+.time-range-btn:hover {
+    opacity: 1;
+    border-color: var(--color-hw-type);
+}
+
+.time-range-btn.active {
+    background: var(--background-usage-underline-first);
+    color: white;
+    border-color: var(--background-usage-underline-first);
+    opacity: 1;
+}
+
 .chart-triangle-grid {
     position: absolute;
     top: var(--top-chart-triangle-grid);

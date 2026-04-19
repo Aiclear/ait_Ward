@@ -1,4 +1,8 @@
 
+let currentTimeRange = '5m';
+let historyXHR = new XMLHttpRequest();
+let refreshInterval = null;
+
 /**
  * Initializes uptime, labels and chart values
  */
@@ -23,7 +27,9 @@ function indexInitialization()
     infoXHR = new XMLHttpRequest();
     uptimeXHR = new XMLHttpRequest();
 
-    sendUsageRequest();
+    startHistoryRefresh();
+    sendInfoRequest();
+    sendUptimeRequestLoop();
 }
 
 /**
@@ -71,7 +77,122 @@ function getRandomSequenceArray()
 }
 
 /**
- * Sending ajax request to receive usage info
+ * Changes time range and refreshes chart
+ *
+ * @param {string} range time range ('5m', '15m', '1h')
+ */
+function changeTimeRange(range)
+{
+    currentTimeRange = range;
+
+    document.querySelectorAll('.time-range-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.getElementById('range-' + range).classList.add('active');
+
+    loadHistoryData();
+}
+
+/**
+ * Starts automatic history data refresh
+ */
+function startHistoryRefresh()
+{
+    loadHistoryData();
+    
+    if (refreshInterval) {
+        clearInterval(refreshInterval);
+    }
+    
+    refreshInterval = setInterval(() => {
+        loadHistoryData();
+    }, 5000);
+}
+
+/**
+ * Loads history data from server
+ */
+function loadHistoryData()
+{
+    historyXHR.onreadystatechange = function()
+    {
+        if ((this.readyState === 4) && (this.status === 200))
+        {
+            const response = JSON.parse(this.response);
+            loadHistoryDataToChart(response);
+            
+            if (response.length > 0) {
+                const latestData = response[response.length - 1];
+                updateLatestLabels(latestData);
+            }
+        }
+    }
+
+    historyXHR.open("GET", "/api/history?range=" + currentTimeRange);
+    historyXHR.send();
+}
+
+/**
+ * Loads history data to chart
+ *
+ * @param {Array} historyData array of historical data points
+ */
+function loadHistoryDataToChart(historyData)
+{
+    const labels = [];
+    const cpuData = [];
+    const memoryData = [];
+    const diskData = [];
+
+    for (let i = 0; i < historyData.length; i++)
+    {
+        const data = historyData[i];
+        labels.push(formatTimestampForChart(data.timestamp));
+        cpuData.push(data.cpuUsage);
+        memoryData.push(data.memoryUsage);
+        diskData.push(data.diskIoUsage);
+    }
+
+    chart.data.labels = labels;
+    chart.data.datasets[0].data = cpuData;
+    chart.data.datasets[1].data = memoryData;
+    chart.data.datasets[2].data = diskData;
+
+    chart.update();
+}
+
+/**
+ * Formats timestamp to readable time string for chart
+ *
+ * @param {number} timestamp Unix timestamp in milliseconds
+ * @returns {string} formatted time string
+ */
+function formatTimestampForChart(timestamp)
+{
+    const date = new Date(timestamp);
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    const seconds = String(date.getSeconds()).padStart(2, '0');
+    return hours + ':' + minutes + ':' + seconds;
+}
+
+/**
+ * Updates labels with latest data
+ *
+ * @param {Object} data latest data point
+ */
+function updateLatestLabels(data)
+{
+    const latestUsage = {
+        processor: data.cpuUsage,
+        ram: data.memoryUsage,
+        storage: data.diskIoUsage
+    };
+    labelsTick(latestUsage);
+}
+
+/**
+ * Sending ajax request to receive usage info (for backward compatibility)
  */
 function sendUsageRequest()
 {
@@ -83,8 +204,6 @@ function sendUsageRequest()
 
             labelsTick(response);
             chartTick(response);
-
-            sendInfoRequest();
         }
     }
 
@@ -107,8 +226,6 @@ function sendInfoRequest()
             currentProcCount.innerHTML = response.machine.procCount;
             currentTotalStorage.innerHTML = response.storage.total;
             currentDiskCount.innerHTML = response.storage.diskCount;
-
-            sendUptimeRequest();
         }
     }
 
@@ -117,7 +234,31 @@ function sendInfoRequest()
 }
 
 /**
- * Sending ajax request to receive server uptime
+ * Sending ajax request to receive server uptime in loop
+ */
+function sendUptimeRequestLoop()
+{
+    uptimeXHR.onreadystatechange = function()
+    {
+        if ((this.readyState === 4) && (this.status === 200))
+        {
+            const response = JSON.parse(this.response);
+
+            days.innerHTML = response.days;
+            hours.innerHTML = response.hours;
+            minutes.innerHTML = response.minutes;
+            seconds.innerHTML = response.seconds;
+
+            setTimeout(sendUptimeRequestLoop, 1000);
+        }
+    }
+
+    uptimeXHR.open("GET", "/api/uptime");
+    uptimeXHR.send();
+}
+
+/**
+ * Sending ajax request to receive server uptime (for backward compatibility)
  */
 function sendUptimeRequest()
 {
@@ -131,8 +272,6 @@ function sendUptimeRequest()
             hours.innerHTML = response.hours;
             minutes.innerHTML = response.minutes;
             seconds.innerHTML = response.seconds;
-
-            sendUsageRequest()
         }
     }
 
