@@ -64,7 +64,7 @@ function showCards()
     const cards = document.getElementsByClassName("card");
     const versionLabel = document.getElementById("project-version");
 
-    const randomSequenceArray = getRandomSequenceArray();
+    const randomSequenceArray = getRandomSequenceArray(cards.length);
 
     for (let i = 0; i < cards.length; i++)
     {
@@ -82,14 +82,16 @@ function showCards()
 
 /**
  * Generates random sequence
+ *
+ * @param {number} count number of elements to generate
  */
-function getRandomSequenceArray()
+function getRandomSequenceArray(count)
 {
     const buffer = [];
 
-    while (buffer.length < 5)
+    while (buffer.length < count)
     {
-        const randomNumber = Math.floor(Math.random() * 5);
+        const randomNumber = Math.floor(Math.random() * count);
 
         if ((buffer.indexOf(randomNumber) === -1))
         {
