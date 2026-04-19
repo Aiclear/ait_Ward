@@ -173,6 +173,11 @@
                 <div class = "col-lg-12 col-xl-8 px-3 sm-hidden">
                     <div class = "card">
                         <div class = "chart-label">Hardware Utilization (%)</div>
+                        <div class = "time-range-selector">
+                            <button id = "range-5m" class = "time-range-btn active" onclick = "changeTimeRange('5m')">5 min</button>
+                            <button id = "range-15m" class = "time-range-btn" onclick = "changeTimeRange('15m')">15 min</button>
+                            <button id = "range-1h" class = "time-range-btn" onclick = "changeTimeRange('1h')">1 hour</button>
+                        </div>
                         <div class = "chart-triangle-grid">
                             <div id = "processor-triangle" class = "first"></div>
                             <div id = "ram-triangle" class = "second"></div>

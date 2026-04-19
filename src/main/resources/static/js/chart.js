@@ -141,7 +141,12 @@ function chartInitialization()
                 {
                     ticks:
                     {
-                        display: false
+                        display: true,
+                        maxRotation: 45,
+                        minRotation: 45,
+                        font: {
+                            size: 9
+                        }
                     },
                     grid:
                     {
@@ -164,9 +169,8 @@ function chartInitialization()
 }
 
 /**
- * Updates datasets shifting previous values
+ * Updates datasets shifting previous values (for real-time mode)
  *
- * @param {*} datasets datasets to update
  * @param {*} usageData new data
  */
 function chartTick(usageData)
@@ -186,6 +190,50 @@ function chartTick(usageData)
     }
 
     chart.update();
+}
+
+/**
+ * Loads historical data into the chart
+ *
+ * @param {Array} historyData array of historical data points
+ */
+function loadHistoryData(historyData)
+{
+    const labels = [];
+    const cpuData = [];
+    const memoryData = [];
+    const diskData = [];
+
+    for (let i = 0; i < historyData.length; i++)
+    {
+        const data = historyData[i];
+        labels.push(formatTimestamp(data.timestamp));
+        cpuData.push(data.cpuUsage);
+        memoryData.push(data.memoryUsage);
+        diskData.push(data.diskIoUsage);
+    }
+
+    chart.data.labels = labels;
+    chart.data.datasets[0].data = cpuData;
+    chart.data.datasets[1].data = memoryData;
+    chart.data.datasets[2].data = diskData;
+
+    chart.update();
+}
+
+/**
+ * Formats timestamp to readable time string
+ *
+ * @param {number} timestamp Unix timestamp in milliseconds
+ * @returns {string} formatted time string
+ */
+function formatTimestamp(timestamp)
+{
+    const date = new Date(timestamp);
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    const seconds = String(date.getSeconds()).padStart(2, '0');
+    return hours + ':' + minutes + ':' + seconds;
 }
 
 /**
