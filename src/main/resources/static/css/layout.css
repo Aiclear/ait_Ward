@@ -683,7 +683,7 @@ body {
 .time-range-selector {
     position: absolute;
     top: var(--top-chart-label);
-    right: 1.875rem;
+    left: 14rem;
     display: flex;
     gap: 0.3125rem;
     z-index: 10;
