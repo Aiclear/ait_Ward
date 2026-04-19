@@ -6,7 +6,7 @@
   },
   "memory" : {
     "enabled" : true,
-    "maxThreshold" : 80,
+    "maxThreshold" : 75,
     "minThreshold" : 10
   },
   "storage" : {

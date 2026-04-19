@@ -174,11 +174,6 @@
                 <div class = "col-lg-12 col-xl-8 px-3 sm-hidden">
                     <div class = "card">
                         <div class = "chart-label">Hardware Utilization (%)</div>
-                        <div style="position: absolute; top: 15px; right: 20px; z-index: 10;">
-                            <button id = "alert-settings-btn" style="background: transparent; border: 1px solid #888; border-radius: 4px; padding: 5px 15px; cursor: pointer; font-size: 12px; letter-spacing: 1px;">
-                                ⚙ ALERT SETTINGS
-                            </button>
-                        </div>
                         <div class = "chart-triangle-grid">
                             <div id = "processor-triangle" class = "first"></div>
                             <div id = "ram-triangle" class = "second"></div>
@@ -197,6 +192,11 @@
                     <div id = "project-version" class = "text-center" th:text = "|${serverName}    ${version}|"></div>
                 </div>
             </div>
+        </div>
+        <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+            <button id = "alert-settings-btn" style="background: rgba(255, 255, 255, 0.95); border: 1px solid #ccc; border-radius: 8px; padding: 10px 20px; cursor: pointer; font-size: 13px; letter-spacing: 1px; box-shadow: 0 2px 10px rgba(0,0,0,0.15); transition: all 0.2s ease;">
+                ⚙ ALERT SETTINGS
+            </button>
         </div>
         <script type = "text/javascript" th:inline = "javascript"> indexInitialization(); </script>
     </body>
