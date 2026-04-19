@@ -49,4 +49,17 @@
 
     /* purple */
     --purple-light: rgba(228, 227, 239, 1);
+
+    /* orange */
+    --orange-light: rgba(255, 179, 71, 1);
+    --orange: rgba(255, 159, 67, 1);
+    --orange-dark: rgba(245, 128, 34, 1);
+
+    /* yellow */
+    --yellow-light: rgba(255, 235, 153, 1);
+    --yellow: rgba(255, 212, 59, 1);
+
+    /* teal/cyan */
+    --teal-light: rgba(118, 215, 196, 1);
+    --teal: rgba(72, 201, 176, 1);
 }
