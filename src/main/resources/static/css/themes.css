@@ -87,6 +87,37 @@ html[theme = "light"]
     --border-color-chart-triangle-grid-first: var(--blue);
     --border-color-chart-triangle-grid-second: var(--red);
     --border-color-chart-triangle-grid-third: var(--green);
+
+    /* Network card (light theme) */
+    --background-hw-logo-network: var(--orange-light);
+    --background-footer-network: var(--orange-light);
+    --color-network-stat-label: var(--grey);
+    --color-network-stat-value: var(--grey-dark);
+
+    /* Process card (light theme) */
+    --background-hw-logo-process: var(--teal-light);
+    --background-sort-btn: var(--purple-light);
+    --background-sort-btn-hover: var(--grey-light);
+    --background-sort-btn-active: var(--teal);
+    --color-sort-btn: var(--grey-dark);
+    --color-sort-btn-active: var(--white);
+    --background-process-table-header: var(--grey-light);
+    --color-process-table-header: var(--grey-dark);
+    --border-process-table: var(--grey);
+    --border-process-table-row: var(--grey-light);
+    --color-process-table-cell: var(--grey-dark);
+    --background-process-table-row-hover: var(--purple-light);
+    --color-loading-text: var(--grey);
+
+    /* Process status colors */
+    --color-status-running: var(--green);
+    --color-status-sleeping: var(--blue);
+    --color-status-waiting: var(--yellow);
+    --color-status-stopped: var(--grey);
+    --color-status-zombie: var(--red);
+    --color-status-unknown: var(--grey);
+    --color-status-other: var(--grey);
+    --color-status-new: var(--orange);
 }
 
 /* dark */
@@ -161,4 +192,35 @@ html[theme = "dark"]
     --border-color-chart-triangle-grid-first: var(--blue);
     --border-color-chart-triangle-grid-second: var(--red);
     --border-color-chart-triangle-grid-third: var(--green);
+
+    /* Network card (dark theme) */
+    --background-hw-logo-network: var(--orange-dark);
+    --background-footer-network: var(--orange-dark);
+    --color-network-stat-label: var(--white);
+    --color-network-stat-value: var(--white);
+
+    /* Process card (dark theme) */
+    --background-hw-logo-process: var(--teal);
+    --background-sort-btn: var(--grey);
+    --background-sort-btn-hover: var(--grey-light);
+    --background-sort-btn-active: var(--teal-light);
+    --color-sort-btn: var(--white);
+    --color-sort-btn-active: var(--grey-dark);
+    --background-process-table-header: var(--grey);
+    --color-process-table-header: var(--white);
+    --border-process-table: var(--grey-light);
+    --border-process-table-row: var(--grey);
+    --color-process-table-cell: var(--white);
+    --background-process-table-row-hover: var(--grey);
+    --color-loading-text: var(--grey-light);
+
+    /* Process status colors */
+    --color-status-running: var(--green-light);
+    --color-status-sleeping: var(--blue-light);
+    --color-status-waiting: var(--yellow-light);
+    --color-status-stopped: var(--grey);
+    --color-status-zombie: var(--red-light);
+    --color-status-unknown: var(--grey-light);
+    --color-status-other: var(--grey-light);
+    --color-status-new: var(--orange-light);
 }

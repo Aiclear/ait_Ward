@@ -840,3 +840,198 @@ body {
     height: var(--height-hardware-icon);
     margin: var(--margin-hardware-icon);
 }
+
+/* Network card elements */
+.hw-logo.network {
+    background: var(--background-hw-logo-network);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.network-icon {
+    font-size: 1.8rem;
+}
+
+.network-chart-container {
+    position: absolute;
+    top: 5.5rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 6.5rem;
+    overflow: hidden;
+}
+
+#network-chart-body {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.footer.network {
+    background: var(--background-footer-network);
+}
+
+.network-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    height: 100%;
+    align-items: center;
+}
+
+.network-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.network-stat-label {
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-network-stat-label);
+    margin-bottom: 0.1rem;
+}
+
+.network-stat-value {
+    font-size: 0.85rem;
+    font-weight: var(--font-weight-regular);
+    color: var(--color-network-stat-value);
+}
+
+/* Process card elements */
+.process-card {
+    min-height: 18rem !important;
+    max-height: none !important;
+    height: auto !important;
+}
+
+.process-header {
+    position: relative;
+    display: flex;
+    top: var(--top-header);
+    left: var(--left-header);
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hw-logo.process {
+    background: var(--background-hw-logo-process);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.process-icon {
+    font-size: 1.8rem;
+}
+
+.sort-controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-right: 1.5rem;
+}
+
+.sort-btn {
+    padding: 0.4rem 0.8rem;
+    border: none;
+    border-radius: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: var(--font-weight-regular);
+    cursor: pointer;
+    background: var(--background-sort-btn);
+    color: var(--color-sort-btn);
+    transition: all 0.2s ease;
+}
+
+.sort-btn:hover {
+    background: var(--background-sort-btn-hover);
+}
+
+.sort-btn.active {
+    background: var(--background-sort-btn-active);
+    color: var(--color-sort-btn-active);
+}
+
+.process-table-container {
+    position: relative;
+    margin-top: 1rem;
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+}
+
+.process-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.process-table thead th {
+    background: var(--background-process-table-header);
+    color: var(--color-process-table-header);
+    padding: 0.7rem 0.5rem;
+    text-align: left;
+    font-weight: var(--font-weight-bold);
+    border-bottom: 2px solid var(--border-process-table);
+}
+
+.process-table tbody td {
+    padding: 0.6rem 0.5rem;
+    border-bottom: 1px solid var(--border-process-table-row);
+    color: var(--color-process-table-cell);
+}
+
+.process-table tbody tr:hover {
+    background: var(--background-process-table-row-hover);
+}
+
+.process-name {
+    max-width: 15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: var(--font-weight-bold);
+}
+
+.loading-text {
+    text-align: center;
+    color: var(--color-loading-text) !important;
+    font-style: italic;
+}
+
+/* Process status colors */
+.process-status-running {
+    color: var(--color-status-running) !important;
+    font-weight: var(--font-weight-bold);
+}
+
+.process-status-sleeping {
+    color: var(--color-status-sleeping) !important;
+}
+
+.process-status-waiting {
+    color: var(--color-status-waiting) !important;
+}
+
+.process-status-stopped {
+    color: var(--color-status-stopped) !important;
+}
+
+.process-status-zombie {
+    color: var(--color-status-zombie) !important;
+}
+
+.process-status-unknown {
+    color: var(--color-status-unknown) !important;
+}
+
+.process-status-other {
+    color: var(--color-status-other) !important;
+}
+
+.process-status-new {
+    color: var(--color-status-new) !important;
+}
