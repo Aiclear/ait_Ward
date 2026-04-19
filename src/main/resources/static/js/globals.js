@@ -146,6 +146,26 @@ let seconds;
 let chart;
 
 /**
+ * Used to handle network chart object
+ */
+let networkChart;
+
+/**
+ * Used for sending network requests
+ */
+let networkXHR;
+
+/**
+ * Used for sending process requests
+ */
+let processXHR;
+
+/**
+ * Current sort type for processes
+ */
+let currentProcessSort = 'cpu';
+
+/**
  * Initialises html object and theme value
  */
 function globalsInitialization()
