@@ -39,6 +39,52 @@ public class ProcessService
     }
 
     /**
+     * Checks if a process is a system idle process that should be filtered out
+     *
+     * @param name process name
+     * @param pid process ID
+     * @return true if process should be filtered out
+     */
+    private boolean isFilteredProcess(String name, int pid)
+    {
+        if (name == null || name.isEmpty())
+        {
+            return true;
+        }
+
+        String lowerName = name.toLowerCase();
+
+        if (pid == 0 || pid == 4)
+        {
+            return true;
+        }
+
+        if (lowerName.equals("system idle process") || 
+            lowerName.equals("idle") ||
+            lowerName.equals("swapper") ||
+            lowerName.equals("system") ||
+            lowerName.equals("kthreadd") ||
+            lowerName.equals("migration") ||
+            lowerName.equals("ksoftirqd") ||
+            lowerName.equals("kworker") ||
+            lowerName.equals("rcu_sched") ||
+            lowerName.equals("rcu_bh"))
+        {
+            return true;
+        }
+
+        if (lowerName.startsWith("system idle") ||
+            lowerName.startsWith("kworker/") ||
+            lowerName.startsWith("migration/") ||
+            lowerName.startsWith("ksoftirqd/"))
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
      * Converts process state to readable string
      *
      * @param state OSProcess.State enum
@@ -74,15 +120,24 @@ public class ProcessService
     {
         OperatingSystem os = systemInfo.getOperatingSystem();
         
-        List<OSProcess> processes = os.getProcesses(null, OperatingSystem.ProcessSorting.CPU_DESC, limit + 10);
+        List<OSProcess> processes = os.getProcesses(null, OperatingSystem.ProcessSorting.CPU_DESC, limit + 30);
         
-        long[] prevCpuTimes = new long[processes.size()];
-        long[] prevUpTimes = new long[processes.size()];
-        int[] pids = new int[processes.size()];
-        
-        for (int i = 0; i < processes.size(); i++)
+        List<OSProcess> filteredProcesses = new ArrayList<>();
+        for (OSProcess proc : processes)
         {
-            OSProcess proc = processes.get(i);
+            if (!isFilteredProcess(proc.getName(), proc.getProcessID()))
+            {
+                filteredProcesses.add(proc);
+            }
+        }
+        
+        long[] prevCpuTimes = new long[filteredProcesses.size()];
+        long[] prevUpTimes = new long[filteredProcesses.size()];
+        int[] pids = new int[filteredProcesses.size()];
+        
+        for (int i = 0; i < filteredProcesses.size(); i++)
+        {
+            OSProcess proc = filteredProcesses.get(i);
             pids[i] = proc.getProcessID();
             prevCpuTimes[i] = proc.getKernelTime() + proc.getUserTime();
             prevUpTimes[i] = proc.getUpTime();
@@ -92,10 +147,15 @@ public class ProcessService
         
         List<ProcessDto> processDtos = new ArrayList<>();
         
-        for (int i = 0; i < processes.size(); i++)
+        for (int i = 0; i < filteredProcesses.size(); i++)
         {
             OSProcess proc = os.getProcess(pids[i]);
             if (proc == null)
+            {
+                continue;
+            }
+            
+            if (isFilteredProcess(proc.getName(), proc.getProcessID()))
             {
                 continue;
             }
