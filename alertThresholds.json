@@ -1,0 +1,17 @@
+{
+  "cpu" : {
+    "enabled" : false,
+    "maxThreshold" : 1,
+    "minThreshold" : 0
+  },
+  "memory" : {
+    "enabled" : true,
+    "maxThreshold" : 75,
+    "minThreshold" : 10
+  },
+  "storage" : {
+    "enabled" : false,
+    "maxThreshold" : 90,
+    "minThreshold" : 10
+  }
+}
